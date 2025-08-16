@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Job Listings{% endblock %}
+
+{% block content %}
+<h2>Job Openings</h2>
+<form method="GET">
+    <input type="text" name="q" placeholder="Search jobs..." value="{{ request.GET.q }}">
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<ul class="list-group mt-3">
+{% for job in jobs %}
+    <li class="list-group-item">
+        <a href="{% url 'job_detail' job.pk %}">{{ job.job_title }} - {{ job.location }}</a>
+    </li>
+{% empty %}
+    <li class="list-group-item">No jobs found.</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.job_title }}{% endblock %}
+
+{% block content %}
+<h2>{{ job.job_title }}</h2>
+<p>{{ job.job_description }}</p>
+<p>Offer: {{ job.min_offer }} - {{ job.max_offer }}</p>
+<p>Location: {{ job.location }}</p>
+
+<a href="{% url 'apply_for_job' job.pk %}" class="btn btn-success">Apply</a>
+{% endblock %}
+
+
